@@ -13,20 +13,7 @@
       "total_at_list_price": 473.08,
       "net_total": 435.23,
       "effective_discount_pct": 8.0,
-      "flags": [
-        {
-          "line": 1,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 2,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 3,
-          "reason": "stock unavailable after retries"
-        }
-      ]
+      "flags": []
     },
     {
       "draft_id": "DQ-24102",
@@ -40,20 +27,7 @@
       "total_at_list_price": 161.54,
       "net_total": 132.46,
       "effective_discount_pct": 18.0,
-      "flags": [
-        {
-          "line": 1,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 2,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 3,
-          "reason": "stock unavailable after retries"
-        }
-      ]
+      "flags": []
     },
     {
       "draft_id": "DQ-24103",
@@ -69,28 +43,8 @@
       "effective_discount_pct": 26.22,
       "flags": [
         {
-          "line": 1,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 2,
-          "reason": "stock unavailable after retries"
-        },
-        {
           "line": 3,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 4,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 5,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 6,
-          "reason": "stock unavailable after retries"
+          "reason": "part not found in stock API"
         }
       ]
     },
@@ -109,11 +63,7 @@
       "flags": [
         {
           "line": 1,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 2,
-          "reason": "stock unavailable after retries"
+          "reason": "stock reading older than 24h"
         }
       ]
     },
@@ -131,20 +81,8 @@
       "effective_discount_pct": 5.0,
       "flags": [
         {
-          "line": 1,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 2,
-          "reason": "stock unavailable after retries"
-        },
-        {
           "line": 3,
           "reason": "extraction confidence 0.62"
-        },
-        {
-          "line": 3,
-          "reason": "stock unavailable after retries"
         }
       ]
     },
@@ -160,20 +98,7 @@
       "total_at_list_price": 50160.0,
       "net_total": 47652.0,
       "effective_discount_pct": 5.0,
-      "flags": [
-        {
-          "line": 1,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 2,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 3,
-          "reason": "stock unavailable after retries"
-        }
-      ]
+      "flags": []
     },
     {
       "draft_id": "DQ-24107",
@@ -191,22 +116,6 @@
         {
           "line": 1,
           "reason": "contract price expired, list price used"
-        },
-        {
-          "line": 1,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 2,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 3,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 4,
-          "reason": "stock unavailable after retries"
         }
       ]
     },
@@ -225,15 +134,7 @@
       "flags": [
         {
           "line": 1,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 2,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 3,
-          "reason": "stock unavailable after retries"
+          "reason": "out of stock in all warehouses"
         }
       ]
     },
@@ -251,36 +152,12 @@
       "effective_discount_pct": 18.36,
       "flags": [
         {
-          "line": 1,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 2,
-          "reason": "stock unavailable after retries"
-        },
-        {
           "line": 3,
           "reason": "extraction confidence 0.79"
         },
         {
-          "line": 3,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 4,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 5,
-          "reason": "stock unavailable after retries"
-        },
-        {
           "line": 6,
-          "reason": "stock unavailable after retries"
-        },
-        {
-          "line": 7,
-          "reason": "stock unavailable after retries"
+          "reason": "stock reading older than 24h"
         }
       ]
     },
