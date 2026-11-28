@@ -135,3 +135,9 @@
 - user_prompt: "commit add store, audit log and api with roles\nwrite pytests in tests/teste_routing.py: one per tier (specialist only, regional manager and vp), discout exactly 15% stays specialist only, net total exactly 25,000 goes to the manager, backup approver when the manager is out, no available approver, a low-confidence line, and a duplicate. Fixed AS_OF, stock client stubbed"
 - assistant_response_summary: "Committed app/store.py, app/api.py, the process.py SQLite saving, the GET / route and the chat log as 'Add store, audit log and api with roles'. Then created tests/test_routing.py (name fixed from teste_ so pytest collects it) with 9 tests on process.process_draft: AS_OF fixed via env, stock_client.fetch_stock monkeypatched, synthetic products/customers/approvers; covers the three tiers, exactly 15% specialist-only, exactly 25,000 net to manager, backup U_DIR when Central manager out, no available approver flag, extraction confidence 0.62 flag, and duplicate via DuplicateDetector with no stock call. Tests not committed."
 - files_affected: "tests/test_routing.py, .chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:23:00Z"
+- user_prompt: "commit add routing tests"
+- assistant_response_summary: "Committed tests/test_routing.py and the chat log as 'Add routing tests', staging only those files so the untracked data/ runtime database stays out. Not pushed."
+- files_affected: ".chat-history/log.md"
