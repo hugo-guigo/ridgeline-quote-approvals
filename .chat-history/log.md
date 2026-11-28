@@ -141,3 +141,21 @@
 - user_prompt: "commit add routing tests"
 - assistant_response_summary: "Committed tests/test_routing.py and the chat log as 'Add routing tests', staging only those files so the untracked data/ runtime database stays out. Not pushed."
 - files_affected: ".chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:24:00Z"
+- user_prompt: "Replace README.md with exaclty these headings, in order: # Ridgeline Quote Approvals, ##Repository, ##How to Run, ##Approach, ##Reliability, ##Production. Repository: https:/github.com/hugo-guigo-ridgeline-quote-approvals. Fill How to Run, Approach and Reliability only with what is in the code and docs/spec.md. Production: a Mermaid diagram with the extraction service sending drafts to the quote approvals service (one container); reads reporting database replica (read-only user) and stock API (with retries); PostgreSQL for quotes, approvals and audit; company SSO; specialists and approvers use the API; notifications by email or Teams; SAP only feeds the nightly export, approved quotes go through the existing SAP process. No arrows writes to SAP. Then short bullets for: deployment, monitoring, changing rules without a release, and two more weeks. Also create a .env.example with the variable names only."
+- assistant_response_summary: "Replaced README.md with the six headings in order (## with a space). Used the repository URL https://github.com/hugo-guigo/ridgeline-quote-approvals from the user's recording script instead of the mistyped one. How to Run/Approach/Reliability describe only what the code and docs/spec.md do (commands, API and status codes, pricing, routing tiers, flags, duplicates, retries, audit triggers, tests). Production has a Mermaid flowchart with no arrow into SAP (SAP only feeds the nightly export to the replica; users hand approved quotes to the existing SAP process) plus bullets for deployment, monitoring, changing rules, two more weeks. Created .env.example with AS_OF, STOCK_API_URL, REPORTING_DIR, DRAFTS_PATH, QUOTES_DB, MOCK_FAILURE_RATE names only. Not committed."
+- files_affected: "README.md, .env.example, .chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:25:00Z"
+- user_prompt: "when i hit the ctrl+shit+v on the readme.md the diagram is not appearing"
+- assistant_response_summary: "Diagnosed without changing files: bierner.markdown-mermaid 1.32.1 is installed (code --list-extensions) and the README diagram parses as valid flowchart-v2 with Mermaid's own parser (run in a scratchpad install of mermaid + jsdom). So the problem is on the VS Code side: most likely the window needs a reload, or Restricted Mode (untrusted workspace) is blocking the extension's preview scripts. Gave steps and offered an exported image as a fallback."
+- files_affected: "none"
+
+---
+- timestamp: "2026-11-28T00:26:00Z"
+- user_prompt: "commit add readme with the production design and env example"
+- assistant_response_summary: "Committed README.md, .env.example and the chat log as 'Add readme with the production design and env example', staging only those files so data/ and the regenerated outputs/routing_results.json stay out. Not pushed."
+- files_affected: ".chat-history/log.md"
