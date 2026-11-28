@@ -75,3 +75,21 @@
 - user_prompt: "commit the spec"
 - assistant_response_summary: "Committed docs/spec.md together with the updated .chat-history/log.md on main. Not pushed."
 - files_affected: ".chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:13:00Z"
+- user_prompt: "Implement app/setting.py, app/princing.py fro the docs/spec.md. Only these files. Add python -m app.princing DQ-24101 to pint each at list price and the effective discount"
+- assistant_response_summary: "Read the filenames as typos and created app/settings.py (AS_OF env override, default 2026-10-12T09:30:00-05:00, as_of(), today(), REPORTING_DIR, DRAFTS_PATH) and app/pricing.py (Decimal price_line/price_quote, contract-if-valid-today else list, expired-contract flag, effective discount, money() rounding on output, minimal CSV loader, CLI python -m app.pricing <draft_id>). Verified DQ-24101: list 473.08, net 435.23, effective 8.00%; DQ-24107 shows the expired-contract flag. Not committed."
+- files_affected: "app/settings.py, app/pricing.py, .chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:14:00Z"
+- user_prompt: "Also, implement the app/reporting.py from the docs/spec.md just like you did to those two files before."
+- assistant_response_summary: "Created app/reporting.py: read-only CSV loaders (load_products, load_customers, load_contracts, load_approvers) returning frozen dataclasses with Decimal prices and dates, Approver.out_of_office_on(day), exported_at/export_age/is_stale (36h limit vs AS_OF) and CLI python -m app.reporting. Verified: export age 31:30h (not stale), U02 out of office on 2026-10-12. pricing.py left unchanged (still has its own loader). Not committed."
+- files_affected: "app/reporting.py, .chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:15:00Z"
+- user_prompt: "do the switch to use reporting.py and remove the duplicate. after that, commit all changes"
+- assistant_response_summary: "Refactored app/pricing.py to import app.reporting: removed its duplicate ContractPrice dataclass, CSV loaders and csv import; price_line now uses ContractPrice.valid_on(today); CLI builds list prices from reporting.load_products() and contracts from reporting.load_contracts(). Output for DQ-24101 and DQ-24107 unchanged. Committed app/settings.py, app/reporting.py, app/pricing.py and the chat log on main; not pushed."
+- files_affected: "app/pricing.py, .chat-history/log.md"
