@@ -1,0 +1,29 @@
+---
+- timestamp: "2026-11-28T00:00:00Z"
+- user_prompt: "Create a configuration file for this project that permanently instructs you to: (1) at the start of each session, read .chat-history/log.md for previous context; (2) after each response, automatically append an entry to that file with fields timestamp, user_prompt, assistant_response_summary, files_affected; (3) create the file/folder if they don't exist and never delete previous entries; (4) do all of this silently without asking for confirmation. Rules: be precise about files affected, never skip an exchange, keep summaries concise but specific, never write secrets (replace with ***). Use whatever config format the tool natively supports."
+- assistant_response_summary: "Created CLAUDE.md (Claude Code's native project instructions file) with a 'Chat history logging' section: read .chat-history/log.md at session start, append a formatted entry after every response, append-only, silent, secrets redacted as ***. Also initialized .chat-history/log.md with this first entry."
+- files_affected: "CLAUDE.md, .chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:01:00Z"
+- user_prompt: "add .chat-history/ to .gitignore"
+- assistant_response_summary: ".gitignore did not exist on disk (despite appearing in the initial git status), so created it containing the single entry .chat-history/ to keep the chat log out of version control."
+- files_affected: ".gitignore"
+
+---
+- timestamp: "2026-11-28T00:02:00Z"
+- user_prompt: "Create a configuration file for this project that permanently instructs you to: (1) at the start of each session, read .chat-history/log.md for previous context; (2) after each response, append an entry with timestamp, user_prompt, assistant_response_summary, files_affected; (3) create file/folder if missing, never delete entries; (4) do it silently. Rules: precise files affected, never skip an exchange, concise specific summaries, never write secrets (replace with ***). Use whatever config format the tool natively supports."
+- assistant_response_summary: "Re-submitted prompt (pasted from ai_logging_prompt.txt). CLAUDE.md already implements all requirements (session-start read, append format, append-only, silent, *** redaction), so no changes were made; confirmed this to the user."
+- files_affected: "none"
+
+---
+- timestamp: "2026-11-28T00:03:00Z"
+- user_prompt: ".chat-history/ is a required deliverable, so it must be committed. I updated .gitignore to: .env, __pycache__/, .venv/, *.zip."
+- assistant_response_summary: "Verified the user's updated .gitignore (.env, __pycache__/, .venv/, *.zip): .chat-history/log.md is no longer ignored (git check-ignore confirms) and shows as untracked, ready to commit. No commit made since none was requested."
+- files_affected: "none"
+
+---
+- timestamp: "2026-11-28T00:04:00Z"
+- user_prompt: "commit everything"
+- assistant_response_summary: "Staged all untracked files (.chat-history/, .gitignore, CLAUDE.md, README.md, ai_logging_prompt.txt, approval_rules.md, draft_quotes.json, mock_stock_api.py, reporting_db/, stock_api.md, stock_fixture.json) and created the initial commit on master."
+- files_affected: ".chat-history/log.md"
