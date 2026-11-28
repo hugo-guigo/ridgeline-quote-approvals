@@ -27,3 +27,15 @@
 - user_prompt: "commit everything"
 - assistant_response_summary: "Staged all untracked files (.chat-history/, .gitignore, CLAUDE.md, README.md, ai_logging_prompt.txt, approval_rules.md, draft_quotes.json, mock_stock_api.py, reporting_db/, stock_api.md, stock_fixture.json) and created the initial commit on master."
 - files_affected: ".chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:05:00Z"
+- user_prompt: "rename master to main\nalso, create .claude/setting.json with { \"permissions\": { \"deny\": [\"Read(./.env)\", \"Read(./.env.*)\"] } }"
+- assistant_response_summary: "Renamed local branch master to main (git branch -m). Created .claude/settings.json (not the literal 'setting.json' typo, since Claude Code only reads settings.json) with permissions.deny for Read(./.env) and Read(./.env.*). Nothing committed."
+- files_affected: ".claude/settings.json, .chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:06:00Z"
+- user_prompt: "commit the rest"
+- assistant_response_summary: "Staged and committed the remaining changes on main: .claude/settings.json (deny Read on .env and .env.*) and the updated .chat-history/log.md."
+- files_affected: ".chat-history/log.md"
