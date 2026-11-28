@@ -63,3 +63,15 @@
 - user_prompt: "commit the pending changes: the chat log and .claude/settings.json (the deny rule now blocks only .env and .env.local, so .env.example stays readable). Message: \"Update chat log and narrow the .env read rule\". Do not push."
 - assistant_response_summary: "Verified .claude/settings.json deny list is now Read(./.env) and Read(./.env.local), then committed it with .chat-history/log.md on main. Not pushed."
 - files_affected: ".chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:11:00Z"
+- user_prompt: "Write a short spec in docs/spec.md for this service before any code. Read approval_rules.md, stock_api.md, draft_quotes.json, reporting_db/ and the challenge README first. Keep it to one page covering pricing, AS_OF, stock retries, routing rules in config/approval_rules.json, duplicates, exact flag reasons, quote lifecycle, SQLite tables and API with X-User-Id/403, commands, layout, no SAP writes, no LLM. Do not write code yet. Show me the spec."
+- assistant_response_summary: "Read approval_rules.md, stock_api.md, README, reporting_db CSVs, draft_quotes.json and stock fixture, then wrote docs/spec.md (one page, no code). Noted gaps: README has no routing_results.json format; DQ-24110 duplicates DQ-24102; backup chain S01->S02->S03->S01 loops; U02 out of office so Central routes to U04. Not committed."
+- files_affected: "docs/spec.md, .chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:12:00Z"
+- user_prompt: "commit the spec"
+- assistant_response_summary: "Committed docs/spec.md together with the updated .chat-history/log.md on main. Not pushed."
+- files_affected: ".chat-history/log.md"
