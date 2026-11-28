@@ -58,6 +58,8 @@ Settings are environment variables (names in `.env.example`). `AS_OF` is the ser
 - **Storage** (`app/store.py`): SQLite tables `quotes`, `approvals` and `audit_log`. Every save, approve and reject writes an audit row with user, action, time, and status before and after.
 - **Layout**: `app/settings.py` (`AS_OF`, paths), `app/reporting.py` (reads the CSV export), `app/stock_client.py`, `app/api.py`, `app/process.py`, `tests/`. The full design is in `docs/spec.md`.
 
+After the recording, the output file was changed to match the Deliverable 1 format; routing logic is unchanged.
+
 ## Reliability
 
 - **Stock API**: one batch call per quote (parts split into calls of at most 50), 2 s timeout, 3 attempts, backoff of 0.5 s then 1 s, or the API's `retry_after_seconds` when that is longer. Only 503 and timeouts are retried.

@@ -80,6 +80,29 @@ def process_draft(draft: dict, dup_of, rules: dict, products: dict, contracts: d
             "effective_discount_pct": _money(discount_pct), "flags": flags}
 
 
+def to_output(item: dict) -> dict:
+    """Serialize one result for outputs/routing_results.json (Deliverable 1).
+
+    "status" becomes the routing outcome (specialist_only, approver_required or
+    duplicate) and "flags" is renamed "specialist_review_flags". The internal
+    lifecycle status (pending_specialist, ...) stays in SQLite only.
+    """
+    if item["status"] == "error":
+        return item
+    status = "duplicate" if item["status"] == "duplicate" else item["route"]
+    out = {}
+    for key, value in item.items():
+        if key == "route":
+            continue
+        if key == "status":
+            out["status"] = status
+        elif key == "flags":
+            out["specialist_review_flags"] = value
+        else:
+            out[key] = value
+    return out
+
+
 def main() -> int:
     rules = routing.load_rules(CONFIG_PATH)
     with open(settings.DRAFTS_PATH, encoding="utf-8") as f:
@@ -116,7 +139,7 @@ def main() -> int:
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        json.dump({"as_of": now.isoformat(), "results": results}, f, indent=2)
+        json.dump([to_output(item) for item in results], f, indent=2)
         f.write("\n")
     print(f"wrote {OUTPUT_PATH.relative_to(settings.BASE_DIR)} ({len(results)} drafts)")
     return 0

@@ -182,6 +182,22 @@ def test_duplicate_is_detected_and_gets_no_approval(rules, data, stock_calls):
     assert len(stock_calls) == calls_before  # no stock call for a duplicate
 
 
+def test_output_format_matches_deliverable_1(rules, data):
+    """routing_results.json items: status is the routing outcome, flags renamed."""
+    specialist = run(make_draft("DQ-1", discount=10, confidence=0.62), rules, data)
+    manager = run(make_draft("DQ-2", discount=20), rules, data)
+    duplicate = run(make_draft("DQ-3"), rules, data, dup_of="DQ-2")
+
+    out = [process.to_output(r) for r in (specialist, manager, duplicate)]
+    assert [o["status"] for o in out] == ["specialist_only", "approver_required", "duplicate"]
+    assert all("route" not in o and "flags" not in o for o in out)
+    assert out[0]["specialist_review_flags"] == [{"line": 1, "reason": "extraction confidence 0.62"}]
+    assert out[1]["approver_id"] == "MGR_W"
+    assert out[2]["duplicate_of"] == "DQ-2"
+    # The internal lifecycle status used by SQLite is unchanged.
+    assert specialist["status"] == "pending_specialist" and duplicate["status"] == "duplicate"
+
+
 def test_different_lines_or_old_draft_is_not_a_duplicate():
     detector = duplicates.DuplicateDetector(timedelta(hours=24))
     assert detector.check(make_draft("DQ-1", "RFQ-9", quantity=10)) is None
