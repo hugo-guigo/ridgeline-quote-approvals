@@ -93,3 +93,15 @@
 - user_prompt: "do the switch to use reporting.py and remove the duplicate. after that, commit all changes"
 - assistant_response_summary: "Refactored app/pricing.py to import app.reporting: removed its duplicate ContractPrice dataclass, CSV loaders and csv import; price_line now uses ContractPrice.valid_on(today); CLI builds list prices from reporting.load_products() and contracts from reporting.load_contracts(). Output for DQ-24101 and DQ-24107 unchanged. Committed app/settings.py, app/reporting.py, app/pricing.py and the chat log on main; not pushed."
 - files_affected: "app/pricing.py, .chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:16:00Z"
+- user_prompt: "implement app/stock_client.py from the docs/spec.md: batch endpoint, 2 s timeout, 3 attempts, exponential backoff that honors the retry_after_seconds, retry only on 503 and timeouts. Return per part: found (with as_of), not found, or unavailable. Only this file."
+- assistant_response_summary: "Created app/stock_client.py: fetch_stock(part_numbers, client=None, sleep=time.sleep) -> {part: StockResult(status found/not_found/unavailable, warehouses, as_of)} using GET /v1/stock batch (chunks of 50, de-duplicated), httpx timeout 2 s, 3 attempts, backoff 0.5s/1s raised to retry_after_seconds, retry only on 503 and httpx timeouts; other HTTP errors, connection errors and malformed or incomplete bodies become unavailable without retry. STOCK_API_URL env (default http://localhost:8080) read in this file since settings.py was out of scope. CLI python -m app.stock_client. Verified with httpx.MockTransport scenarios and live against mock_stock_api.py (started then stopped). Not committed."
+- files_affected: "app/stock_client.py, .chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:17:00Z"
+- user_prompt: "commit add stock client with timout and retries"
+- assistant_response_summary: "Committed app/stock_client.py and the updated chat log on main with message 'Add stock client with timeout and retries' (typo fixed). Not pushed."
+- files_affected: ".chat-history/log.md"
