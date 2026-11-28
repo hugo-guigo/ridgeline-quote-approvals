@@ -1,7 +1,8 @@
 """Process every draft quote in order and write outputs/routing_results.json.
 
 For each draft: duplicate check, pricing, one batch stock call, flags, routing.
-Never writes to SAP or the reporting database.
+Saves each quote in SQLite (data/quotes.db, or $QUOTES_DB). Never writes to SAP
+or the reporting database.
 
 Run: python -m app.process
 """
@@ -10,7 +11,7 @@ import sys
 from datetime import datetime, timedelta
 from decimal import Decimal
 
-from app import duplicates, pricing, reporting, routing, settings, stock_client
+from app import duplicates, pricing, reporting, routing, settings, stock_client, store
 
 CONFIG_PATH = settings.BASE_DIR / "config" / "approval_rules.json"
 OUTPUT_PATH = settings.BASE_DIR / "outputs" / "routing_results.json"
@@ -106,6 +107,12 @@ def main() -> int:
               + (f", {item['route']} {item['approver_id'] or ''}, "
                  f"{item['effective_discount_pct']}%, {len(item['flags'])} flag(s)"
                  if item.get("route") else ""))
+
+    conn = store.connect()
+    store.init_db(conn)
+    new = sum(store.save_quote(conn, item) for item in results if item["status"] != "error")
+    conn.close()
+    print(f"saved {new} new quote(s) to SQLite ({len(results)} processed)")
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:

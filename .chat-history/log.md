@@ -117,3 +117,21 @@
 - user_prompt: "commit add approval routing, duplicates and routing results"
 - assistant_response_summary: "Committed config/approval_rules.json, app/routing.py, app/duplicates.py, app/process.py, outputs/routing_results.json and the chat log on main with message 'Add approval routing, duplicates and routing results'. Not pushed."
 - files_affected: ".chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:20:00Z"
+- user_prompt: "Implement app/store.py and app/api.py from docs/spec.md process.py also saves each quote in SQLite with status peding_specialist (duplicates saved as duplicate, no need for approval). Every action writes an audit_log row: user, action, timestamp, status before and after."
+- assistant_response_summary: "Created app/store.py (SQLite at data/quotes.db or $QUOTES_DB; tables quotes, approvals, audit_log; save_quote skips already-stored drafts and writes a 'created' audit row, duplicates get no approvals rows; decide() does approve/reject in one BEGIN IMMEDIATE transaction with specialist/routed-approver checks, raising NotFound/Forbidden/Conflict; triggers make audit_log insert-only) and app/api.py (GET /quotes, GET /quotes/{id}/audit, POST /quotes/{id}/approve|reject; X-User-Id: 401 missing, 403 unknown user or not allowed, 409 on finished quotes, 404 unknown quote). Edited app/process.py to save every non-error result via store.save_quote. Verified with TestClient on a temp DB (full specialist->approver flow, 403 cases, reject cancels approver step, UPDATE/DELETE on audit_log blocked) and process.py twice against the mock (10 saved, then 0). Not committed."
+- files_affected: "app/store.py, app/api.py, app/process.py, .chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:21:00Z"
+- user_prompt: "there is an error, it's return 404 error when i try to get on the http"
+- assistant_response_summary: "Reproduced with uvicorn on port 8000: /quotes, /quotes/{id}/audit and /docs return 200; GET / returned 404 because no root route existed. Added GET / in app/api.py returning the service name, /docs link and endpoint list. Other 404s are expected for unknown draft ids and for GET /quotes/{id}, which is not in the spec. Not committed."
+- files_affected: "app/api.py, .chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:22:00Z"
+- user_prompt: "commit add store, audit log and api with roles\nwrite pytests in tests/teste_routing.py: one per tier (specialist only, regional manager and vp), discout exactly 15% stays specialist only, net total exactly 25,000 goes to the manager, backup approver when the manager is out, no available approver, a low-confidence line, and a duplicate. Fixed AS_OF, stock client stubbed"
+- assistant_response_summary: "Committed app/store.py, app/api.py, the process.py SQLite saving, the GET / route and the chat log as 'Add store, audit log and api with roles'. Then created tests/test_routing.py (name fixed from teste_ so pytest collects it) with 9 tests on process.process_draft: AS_OF fixed via env, stock_client.fetch_stock monkeypatched, synthetic products/customers/approvers; covers the three tiers, exactly 15% specialist-only, exactly 25,000 net to manager, backup U_DIR when Central manager out, no available approver flag, extraction confidence 0.62 flag, and duplicate via DuplicateDetector with no stock call. Tests not committed."
+- files_affected: "tests/test_routing.py, .chat-history/log.md"
