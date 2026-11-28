@@ -1,0 +1,179 @@
+{
+  "as_of": "2026-10-12T09:30:00-05:00",
+  "results": [
+    {
+      "draft_id": "DQ-24101",
+      "rfq_id": "RFQ-1009",
+      "customer_id": "C1002",
+      "status": "pending_specialist",
+      "duplicate_of": null,
+      "route": "specialist_only",
+      "approver_id": null,
+      "approver_role": null,
+      "total_at_list_price": 473.08,
+      "net_total": 435.23,
+      "effective_discount_pct": 8.0,
+      "flags": []
+    },
+    {
+      "draft_id": "DQ-24102",
+      "rfq_id": "RFQ-1010",
+      "customer_id": "C1008",
+      "status": "pending_specialist",
+      "duplicate_of": null,
+      "route": "approver_required",
+      "approver_id": "U01",
+      "approver_role": "regional_manager",
+      "total_at_list_price": 161.54,
+      "net_total": 132.46,
+      "effective_discount_pct": 18.0,
+      "flags": []
+    },
+    {
+      "draft_id": "DQ-24103",
+      "rfq_id": "RFQ-1011",
+      "customer_id": "C1007",
+      "status": "pending_specialist",
+      "duplicate_of": null,
+      "route": "approver_required",
+      "approver_id": "U05",
+      "approver_role": "vp_sales",
+      "total_at_list_price": 987.82,
+      "net_total": 728.8,
+      "effective_discount_pct": 26.22,
+      "flags": [
+        {
+          "line": 3,
+          "reason": "part not found in stock API"
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24104",
+      "rfq_id": "RFQ-1012",
+      "customer_id": "C1005",
+      "status": "pending_specialist",
+      "duplicate_of": null,
+      "route": "approver_required",
+      "approver_id": "U05",
+      "approver_role": "vp_sales",
+      "total_at_list_price": 3130.0,
+      "net_total": 2191.0,
+      "effective_discount_pct": 30.0,
+      "flags": [
+        {
+          "line": 1,
+          "reason": "stock reading older than 24h"
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24105",
+      "rfq_id": "RFQ-1013",
+      "customer_id": "C1004",
+      "status": "pending_specialist",
+      "duplicate_of": null,
+      "route": "specialist_only",
+      "approver_id": null,
+      "approver_role": null,
+      "total_at_list_price": 496.0,
+      "net_total": 471.2,
+      "effective_discount_pct": 5.0,
+      "flags": [
+        {
+          "line": 3,
+          "reason": "extraction confidence 0.62"
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24106",
+      "rfq_id": "RFQ-1014",
+      "customer_id": "C1001",
+      "status": "pending_specialist",
+      "duplicate_of": null,
+      "route": "approver_required",
+      "approver_id": "U04",
+      "approver_role": "sales_operations_director",
+      "total_at_list_price": 50160.0,
+      "net_total": 47652.0,
+      "effective_discount_pct": 5.0,
+      "flags": []
+    },
+    {
+      "draft_id": "DQ-24107",
+      "rfq_id": "RFQ-1015",
+      "customer_id": "C1003",
+      "status": "pending_specialist",
+      "duplicate_of": null,
+      "route": "approver_required",
+      "approver_id": "U01",
+      "approver_role": "regional_manager",
+      "total_at_list_price": 539.5,
+      "net_total": 456.54,
+      "effective_discount_pct": 15.38,
+      "flags": [
+        {
+          "line": 1,
+          "reason": "contract price expired, list price used"
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24108",
+      "rfq_id": "RFQ-1016",
+      "customer_id": "C1009",
+      "status": "pending_specialist",
+      "duplicate_of": null,
+      "route": "specialist_only",
+      "approver_id": null,
+      "approver_role": null,
+      "total_at_list_price": 1686.0,
+      "net_total": 1517.4,
+      "effective_discount_pct": 10.0,
+      "flags": [
+        {
+          "line": 1,
+          "reason": "out of stock in all warehouses"
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24109",
+      "rfq_id": "RFQ-1017",
+      "customer_id": "C1010",
+      "status": "pending_specialist",
+      "duplicate_of": null,
+      "route": "approver_required",
+      "approver_id": "U04",
+      "approver_role": "sales_operations_director",
+      "total_at_list_price": 1727.0,
+      "net_total": 1409.86,
+      "effective_discount_pct": 18.36,
+      "flags": [
+        {
+          "line": 3,
+          "reason": "extraction confidence 0.79"
+        },
+        {
+          "line": 6,
+          "reason": "stock reading older than 24h"
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24110",
+      "rfq_id": "RFQ-1010",
+      "customer_id": "C1008",
+      "status": "duplicate",
+      "duplicate_of": "DQ-24102",
+      "route": null,
+      "approver_id": null,
+      "approver_role": null,
+      "total_at_list_price": null,
+      "net_total": null,
+      "effective_discount_pct": null,
+      "flags": []
+    }
+  ]
+}

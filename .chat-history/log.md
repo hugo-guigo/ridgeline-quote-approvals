@@ -105,3 +105,15 @@
 - user_prompt: "commit add stock client with timout and retries"
 - assistant_response_summary: "Committed app/stock_client.py and the updated chat log on main with message 'Add stock client with timeout and retries' (typo fixed). Not pushed."
 - files_affected: ".chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:18:00Z"
+- user_prompt: "Implement config/approval_rule.json, app/routing.py, app/duplicates.py and app/process.py from the docs/spec.md process.py run all the 10 drafts in order with the stock client and writes outputs/routing_results.json in the README's exact format."
+- assistant_response_summary: "Created config/approval_rules.json (typo fixed; tiers vp_sales >25%, regional_manager >15% or net >=25000, specialist_only default; 0.85 confidence, 24h stock, 36h reporting, 24h duplicate window), app/routing.py (load_rules with Decimal, pick_tier highest first, resolve_approver with region match and visited-set backup chain, route), app/duplicates.py (DuplicateDetector keyed on rfq_id + set of part/qty/unit within 24h) and app/process.py (per draft: duplicate check, pricing, one fetch_stock batch, exact-text flags with line numbers, routing; writes outputs/routing_results.json). Project README has no routing_results.json format (only the user's recording script mentions field names), so the shape is inferred: {as_of, results[{draft_id, rfq_id, customer_id, status, duplicate_of, route, approver_id, approver_role, total_at_list_price, net_total, effective_discount_pct, flags[{line, reason}]}]}. Ran against the mock: DQ-24110 duplicate of DQ-24102; U02 out so Central goes to U04; DQ-24103/24104 to U05. Not committed."
+- files_affected: "config/approval_rules.json, app/routing.py, app/duplicates.py, app/process.py, outputs/routing_results.json, .chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:19:00Z"
+- user_prompt: "commit add approval routing, duplicates and routing results"
+- assistant_response_summary: "Committed config/approval_rules.json, app/routing.py, app/duplicates.py, app/process.py, outputs/routing_results.json and the chat log on main with message 'Add approval routing, duplicates and routing results'. Not pushed."
+- files_affected: ".chat-history/log.md"
