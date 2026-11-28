@@ -39,3 +39,9 @@
 - user_prompt: "commit the rest"
 - assistant_response_summary: "Staged and committed the remaining changes on main: .claude/settings.json (deny Read on .env and .env.*) and the updated .chat-history/log.md."
 - files_affected: ".chat-history/log.md"
+
+---
+- timestamp: "2026-11-28T00:07:00Z"
+- user_prompt: "Environment setup only, before I start recording. Do not write any service code yet. (1) .claude/settings.json deny Read(./.env), Read(./.env.*); (2) venv in .venv with fastapi, uvicorn, httpx, pytest plus mock_stock_api.py imports, save to requirements.txt; (3) start mock_stock_api.py per stock_api.md, call one endpoint, stop it, tell exact command; (4) install VS Code extension bierner.markdown-mermaid; (5) commit with message 'Add challenge data pack and project setup', do not push."
+- assistant_response_summary: "settings.json already existed (step 1 done earlier). Created .venv, installed fastapi/uvicorn/httpx/pytest (mock uses stdlib only), froze to requirements.txt. Ran mock with MOCK_FAILURE_RATE=0; GET /v1/health and /v1/stock/RL171482 answered 200; stopped it via port 8080 owner. Installed bierner.markdown-mermaid v1.32.1. Committed requirements.txt (initial commit already existed, so not a root commit)."
+- files_affected: "requirements.txt, .venv/, .chat-history/log.md"
